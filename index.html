@@ -1,0 +1,75 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P.O.P MAXIMUM 相場推移チャート</title>
+<meta name="description" content="ワンピース P.O.P MAXIMUM系フィギュア全モデルの相場推移を折れ線グラフで見るページ">
+<style>
+:root{--bg:#0b1020;--panel:#151c33;--panel2:#1c2542;--text:#f5f7ff;--muted:#aab4d6;--line:#2b3763;--yellow:#ffd84d;--cyan:#35e0d0;--red:#ff6b7a;--green:#53e08a}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(900px 500px at 15% -10%,#27356e,transparent),radial-gradient(800px 450px at 100% 0,#5b1730,transparent),var(--bg);color:var(--text)}
+header,main,footer{max-width:1120px;margin:auto;padding:20px}header{padding-top:40px}
+.badge{display:inline-block;padding:6px 12px;border:1px solid var(--line);border-radius:999px;color:var(--cyan);font-weight:700;font-size:13px;background:#10182e}
+h1{font-size:clamp(32px,6vw,58px);margin:16px 0 10px;line-height:1.05}h1 span{background:linear-gradient(90deg,#ff4655,var(--yellow),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);line-height:1.8}.alert{border:1px solid #6b4d12;background:#221c0d;border-radius:16px;padding:14px 16px;line-height:1.7;margin:16px 0}.alert b{color:var(--yellow)}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.btn,select,input{font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:10px 16px}.btn{cursor:pointer;font-weight:800}.btn.active{background:var(--text);color:#10182e}input{flex:1;min-width:min(280px,100%)}
+.panel{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:20px;padding:16px;margin:14px 0}
+svg{width:100%;height:auto;display:block}.legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.legend button{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:5px 10px;cursor:pointer;font-size:12px}.legend button.off{opacity:.35;text-decoration:line-through}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--cyan);white-space:nowrap}tbody tr{cursor:pointer}tbody tr:hover{background:#1a2342}.up{color:var(--green);font-weight:800}.down{color:var(--red);font-weight:800}.flat{color:var(--yellow);font-weight:800}
+footer{color:var(--muted);font-size:13px;line-height:1.8}.wrap{overflow-x:auto}
+</style></head><body>
+<header><span class="badge">2026年12月12日 時点・MAXIMUM系 全27モデル</span>
+<h1>P.O.P MAXIMUM<br><span>相場推移チャート</span></h1>
+<p class="lead">発売時定価から現在までの値動きを折れ線で見比べられます。凡例を押すと個別に表示／非表示、表の行を押すとそのモデルだけ大きく表示します。</p>
+<div class="alert"><b>読み方：</b>正確な月次データは存在しないため、グラフは定価・メルカリ売り切れ事例・買取価格・復刻情報から推定した<b>概算推移</b>です。現在価格は2026年12月12日調査の実測事例を優先しています。</div></header>
+<main>
+<div class="controls">
+<button class="btn active" data-mode="index">定価=100 指数</button>
+<button class="btn" data-mode="yen">実額（円）</button>
+<button class="btn active" data-trend="all">すべて</button>
+<button class="btn" data-trend="up">上昇組</button>
+<button class="btn" data-trend="down">下落組</button>
+<button class="btn" data-trend="flat">横ばい組</button>
+<input id="q" type="search" placeholder="モデル名で検索（例：ルフィ、カイドウ）">
+<select id="sort"><option value="ratio">定価比が高い順</option><option value="now">現在価格が高い順</option><option value="year">発売年順</option></select>
+</div>
+<div class="panel"><h2 id="chartTitle" style="margin:4px 0 10px">全モデル推移</h2><div id="chart"></div><div class="legend" id="legend"></div>
+<button class="btn" id="reset" style="margin-top:12px;display:none">全モデル表示に戻る</button></div>
+<div class="panel wrap"><table><thead><tr><th>モデル</th><th>シリーズ</th><th>発売年</th><th>定価</th><th>現在相場</th><th>定価比</th><th>傾向</th></tr></thead><tbody id="tbody"></tbody></table></div>
+</main>
+<footer>取得元：2026年12月12日調査レポート（メルカリ売り切れ事例、おたちゅう秋葉原1号店買取表2026-12-11更新、駿河屋・もえたく等）。定価未確認のモデルは概算定価を用いています。価格は未開封中心の事例幅の代表値で、開封・箱状態・版違いで大きく変わります。最終確認はメルカリの売り切れ検索で行ってください。</footer>
+<script>
+const DATA=[{"name": "ルフィ ギア4「弾む男」初版", "series": "SA-MAXIMUM", "year": 2016, "list": 16500, "now": 55000, "trend": "up", "revival": false, "pts": [[2016, 16500], [2016.3, 18480], [2017, 29975], [2019, 45375], [2026.95, 55000]]}, {"name": "ルフィ ギア4 バウンドマン Ver.2", "series": "SA-MAXIMUM", "year": 2020, "list": 24200, "now": 19500, "trend": "down", "revival": false, "pts": [[2020, 24200], [2020.3, 25652], [2021, 21615], [2026.95, 19500]]}, {"name": "ルフィ ギア4 スネイクマン", "series": "SA-MAXIMUM", "year": 2019, "list": 20350, "now": 39500, "trend": "up", "revival": false, "pts": [[2019, 20350], [2019.3, 22792], [2020, 27052], [2022, 34712], [2026.95, 39500]]}, {"name": "ルフィ ギア5", "series": "WA-MAXIMUM", "year": 2024, "list": 22000, "now": 12800, "trend": "down", "revival": true, "pts": [[2024, 22000], [2024.3, 25300], [2024.4, 20800], [2024.9, 26000], [2025.3, 14336], [2026.95, 12800]]}, {"name": "ルフィ＆エース 兄弟の絆 20th", "series": "NEO-MAXIMUM", "year": 2020, "list": 36300, "now": 26300, "trend": "down", "revival": true, "pts": [[2020, 36300], [2020.3, 41745], [2021.5, 36000], [2024.9, 45000], [2025.3, 29456], [2026.95, 26300]]}, {"name": "ゾロ 阿修羅", "series": "WA-MAXIMUM", "year": 2023, "list": 24970, "now": 19250, "trend": "down", "revival": true, "pts": [[2023, 24970], [2023.3, 28715], [2024.4, 24000], [2024.9, 30000], [2025.3, 21560], [2026.95, 19250]]}, {"name": "ゾロ 三千世界", "series": "SA-MAXIMUM", "year": 2018, "list": 16280, "now": 33500, "trend": "up", "revival": false, "pts": [[2018, 16280], [2018.3, 18234], [2019, 22307], [2021, 29195], [2026.95, 33500]]}, {"name": "サンジ", "series": "K×MAXIMUM", "year": 2022, "list": 22000, "now": 29250, "trend": "flat", "revival": false, "pts": [[2022, 22000], [2022.3, 23760], [2023, 26394], [2026.95, 29250]]}, {"name": "アーマード・フランキー", "series": "MAXIMUM", "year": 2017, "list": 16500, "now": 50250, "trend": "up", "revival": false, "pts": [[2017, 16500], [2017.3, 18480], [2018, 28312], [2020, 41812], [2026.95, 50250]]}, {"name": "ジンベエ 初版", "series": "SA-MAXIMUM", "year": 2019, "list": 20350, "now": 24250, "trend": "flat", "revival": true, "pts": [[2019, 20350], [2019.3, 23402], [2020.5, 25600], [2024.9, 32000], [2025.3, 27160], [2026.95, 24250]]}, {"name": "ジンベエ 超限定復刻版", "series": "SA-MAXIMUM", "year": 2025, "list": 33000, "now": 22277, "trend": "down", "revival": false, "pts": [[2025, 33000], [2025.3, 34980], [2026, 27102], [2026.95, 22277]]}, {"name": "エース 15th LIMITED", "series": "NEO-MAXIMUM", "year": 2019, "list": 22000, "now": 24500, "trend": "down", "revival": true, "pts": [[2019, 22000], [2019.3, 25300], [2020.5, 55999], [2024.9, 69999], [2025.3, 27440], [2026.95, 24500]]}, {"name": "ロー", "series": "WA-MAXIMUM", "year": 2023, "list": 29700, "now": 29500, "trend": "flat", "revival": false, "pts": [[2023, 29700], [2023.3, 32076], [2024, 30488], [2026.95, 29500]]}, {"name": "キッド", "series": "NEO-MAXIMUM", "year": 2021, "list": 22000, "now": 10000, "trend": "down", "revival": false, "pts": [[2021, 22000], [2021.3, 23320], [2022, 15400], [2026.95, 10000]]}, {"name": "カイドウ", "series": "WA-MAXIMUM", "year": 2022, "list": 44000, "now": 53500, "trend": "down", "revival": true, "pts": [[2022, 44000], [2022.3, 50600], [2023.5, 74400], [2024.9, 93000], [2025.3, 59920], [2026.95, 53500]]}, {"name": "ビッグ・マム", "series": "SA-MAXIMUM", "year": 2024, "list": 49940, "now": 32900, "trend": "down", "revival": false, "pts": [[2024, 49940], [2024.3, 52936], [2025, 40568], [2026.95, 32900]]}, {"name": "白ひげ", "series": "NEO-MAXIMUM", "year": 2018, "list": 20350, "now": 29250, "trend": "down", "revival": true, "pts": [[2018, 20350], [2018.3, 23402], [2019.5, 36000], [2024.9, 45000], [2025.3, 32760], [2026.95, 29250]]}, {"name": "シャンクス「神避」", "series": "SA-MAXIMUM", "year": 2024, "list": 29700, "now": 26133, "trend": "flat", "revival": false, "pts": [[2024, 29700], [2024.3, 32076], [2025, 28754], [2026.95, 26133]]}, {"name": "ミホーク", "series": "NEO-MAXIMUM", "year": 2018, "list": 16500, "now": 47888, "trend": "up", "revival": false, "pts": [[2018, 16500], [2018.3, 18480], [2019, 27486], [2021, 40041], [2026.95, 47888]]}, {"name": "ハンコック", "series": "NEO-MAXIMUM", "year": 2020, "list": 22000, "now": 61500, "trend": "up", "revival": false, "pts": [[2020, 22000], [2020.3, 24640], [2021, 35825], [2023, 51625], [2026.95, 61500]]}, {"name": "ヤマト", "series": "WA-MAXIMUM", "year": 2023, "list": 25960, "now": 14400, "trend": "down", "revival": false, "pts": [[2023, 25960], [2023.3, 27518], [2024, 19602], [2026.95, 14400]]}, {"name": "マルコ", "series": "MAS-MAXIMUM", "year": 2024, "list": 37400, "now": 33027, "trend": "down", "revival": false, "pts": [[2024, 37400], [2024.3, 39644], [2025, 34995], [2026.95, 33027]]}, {"name": "ドフラミンゴ", "series": "SA-MAXIMUM", "year": 2019, "list": 20350, "now": 23950, "trend": "flat", "revival": false, "pts": [[2019, 20350], [2019.3, 21978], [2020, 22814], [2026.95, 23950]]}, {"name": "カタクリ", "series": "SA-MAXIMUM", "year": 2019, "list": 19250, "now": 37999, "trend": "up", "revival": false, "pts": [[2019, 19250], [2019.3, 21560], [2020, 25812], [2022, 33312], [2026.95, 37999]]}, {"name": "クロコダイル", "series": "MAS-MAXIMUM", "year": 2022, "list": 20350, "now": 34490, "trend": "up", "revival": false, "pts": [[2022, 20350], [2022.3, 22792], [2023, 25299], [2025, 30955], [2026.95, 34490]]}, {"name": "エネル", "series": "NEO-MAXIMUM", "year": 2024, "list": 33000, "now": 25000, "trend": "down", "revival": false, "pts": [[2024, 33000], [2024.3, 34980], [2025, 28600], [2026.95, 25000]]}, {"name": "キング", "series": "WA-MAXIMUM", "year": 2024, "list": 36300, "now": 28600, "trend": "down", "revival": false, "pts": [[2024, 36300], [2024.3, 38478], [2025, 32065], [2026.95, 28600]]}];
+const COLORS=["#ff4655","#ffd84d","#35e0d0","#2f7cff","#ff8b96","#53e08a","#c792ff","#ffa94d","#4dd0e1","#f06292","#aed581","#fff176","#90caf9","#ffab91","#ce93d8","#80cbc4","#e6ee9c","#ef9a9a","#9fa8da","#ffe082","#81d4fa","#b39ddb","#ffcc80","#a5d6a7","#f48fb1","#80deea","#dcedc8"];
+let mode="index",trend="all",solo=null;const hidden=new Set();
+const yen=n=>n.toLocaleString("ja-JP")+"円";
+function visible(){const q=document.getElementById("q").value.trim().toLowerCase();
+ return DATA.filter((d,i)=>(trend==="all"||d.trend===trend)&&d.name.toLowerCase().includes(q)&&!hidden.has(i)&&(!solo||solo===d.name));}
+function draw(){
+ const list=visible();const W=1040,H=480,P={l:64,r:20,t:20,b:44};
+ const xs=list.flatMap(d=>d.pts.map(p=>p[0]));const x0=Math.min(...xs,2016),x1=2027;
+ const val=(d,p)=>mode==="index"?p[1]/d.list*100:p[1];
+ const ys=list.flatMap(d=>d.pts.map(p=>val(d,p)));let y1=Math.max(...ys,110)*1.08;const y0=0;
+ const X=x=>P.l+(x-x0)/(x1-x0)*(W-P.l-P.r),Y=y=>H-P.b-(y-y0)/(y1-y0)*(H-P.t-P.b);
+ let g=`<svg viewBox="0 0 ${W} ${H}" role="img">`;
+ for(let i=0;i<=5;i++){const y=y0+(y1-y0)*i/5;g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${Y(y)}" y2="${Y(y)}" stroke="#2b3763"/><text x="${P.l-8}" y="${Y(y)+4}" fill="#aab4d6" font-size="12" text-anchor="end">${mode==="index"?Math.round(y):Math.round(y/1000)+"k"}</text>`}
+ for(let yr=Math.ceil(x0);yr<=2027;yr++){g+=`<text x="${X(yr)}" y="${H-14}" fill="#aab4d6" font-size="12" text-anchor="middle">${yr}</text>`}
+ if(mode==="index")g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${Y(100)}" y2="${Y(100)}" stroke="#ffd84d" stroke-dasharray="5 5"/><text x="${W-P.r}" y="${Y(100)-6}" fill="#ffd84d" font-size="12" text-anchor="end">定価=100</text>`;
+ list.forEach(d=>{const i=DATA.indexOf(d);const pts=d.pts.map(p=>`${X(p[0])},${Y(val(d,p))}`).join(" ");
+  g+=`<polyline points="${pts}" fill="none" stroke="${COLORS[i%COLORS.length]}" stroke-width="${solo?4:2.2}" opacity=".92"><title>${d.name}</title></polyline>`;
+  d.pts.forEach(p=>{g+=`<circle cx="${X(p[0])}" cy="${Y(val(d,p))}" r="${solo?4.5:3}" fill="${COLORS[i%COLORS.length]}"><title>${d.name} ${Math.floor(p[0])}年頃 ${yen(p[1])}（概算）</title></circle>`});
+  const last=d.pts[d.pts.length-1];g+=`<text x="${X(last[0])-4}" y="${Y(val(d,last))-7}" fill="${COLORS[i%COLORS.length]}" font-size="11" font-weight="700" text-anchor="end">${solo||list.length<=8?d.name:""}</text>`});
+ g+="</svg>";document.getElementById("chart").innerHTML=list.length?g:"<p>表示できるモデルがありません。</p>";
+ document.getElementById("chartTitle").textContent=solo?solo+" の推移":"全モデル推移（"+list.length+"件表示）";
+ document.getElementById("reset").style.display=solo?"inline-block":"none";
+ document.getElementById("legend").innerHTML=DATA.map((d,i)=>`<button data-i="${i}" class="${hidden.has(i)?"off":""}"><span class="dot" style="background:${COLORS[i%COLORS.length]}"></span>${d.name}</button>`).join("");
+ document.querySelectorAll("#legend button").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;hidden.has(i)?hidden.delete(i):hidden.add(i);draw()});
+ const sort=document.getElementById("sort").value;
+ const rows=[...DATA].filter(d=>(trend==="all"||d.trend===trend)&&d.name.toLowerCase().includes(document.getElementById("q").value.trim().toLowerCase()))
+  .sort((a,b)=>sort==="now"?b.now-a.now:sort==="year"?a.year-b.year:(b.now/b.list)-(a.now/a.list));
+ document.getElementById("tbody").innerHTML=rows.map(d=>`<tr data-name="${d.name}"><td><b>${d.name}</b>${d.revival?' <span style="color:var(--yellow)">復刻あり</span>':""}</td><td>${d.series}</td><td>${d.year}</td><td>${yen(d.list)}</td><td><b>${yen(d.now)}</b></td><td class="${d.now>=d.list?"up":"down"}">${(d.now/d.list).toFixed(2)}倍</td><td class="${d.trend}">${d.trend==="up"?"上昇":d.trend==="down"?"下落":"横ばい"}</td></tr>`).join("");
+ document.querySelectorAll("#tbody tr").forEach(r=>r.onclick=()=>{solo=r.dataset.name;draw();window.scrollTo({top:0,behavior:"smooth"})});
+}
+document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{mode=b.dataset.mode;document.querySelectorAll("[data-mode]").forEach(x=>x.classList.toggle("active",x===b));draw()});
+document.querySelectorAll("[data-trend]").forEach(b=>b.onclick=()=>{trend=b.dataset.trend;document.querySelectorAll("[data-trend]").forEach(x=>x.classList.toggle("active",x===b));draw()});
+document.getElementById("q").addEventListener("input",draw);
+document.getElementById("sort").addEventListener("change",draw);
+document.getElementById("reset").onclick=()=>{solo=null;draw()};
+draw();
+</script></body></html>
